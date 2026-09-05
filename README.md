@@ -1,7 +1,7 @@
 # skills
 
-Skills for coding agents: a plan-first workflow, diff reading, Azure DevOps review, and
-runtime debugging.
+Skills for coding agents: a plan-first workflow, diff reading, staff-level change review,
+Azure DevOps review, and runtime debugging.
 
 Installable with the [skills](https://github.com/vercel-labs/skills) CLI:
 
@@ -36,6 +36,7 @@ Workflow: `/plan-draft <goal>` → review the draft and set `status: approved` �
 | `azure-devops` | Driving an Azure DevOps remote, MCP-first: the `mcp__ado__*` tools are the primary surface (typed schemas, native markdown fields), the `az` CLI kept as fallback. Covers tool selection, API-level gotchas, work-item linking, and the commit-split/PR create-update workflow. Self-updating — each gotcha exists because a real run hit it. |
 | `code-review-azure` | Reviews an Azure DevOps PR: a change brief (what changed, what was decided, what to ask the author) followed by parallel review agents whose findings are independently validated before anything is posted. MCP-first for all PR metadata and thread posting. Builds on `azure-devops`. |
 | `debug-mode` | Hypothesis-driven debugging with runtime log instrumentation and human-in-the-loop reproduction, for bugs that cannot be diagnosed by reading code alone. Strips every trace of instrumentation when done. |
+| `reviewing-changes` | Staff-level review of any diff/PR/MR on any git host, from local git only. 32 checks in five groups (blocking, design, proof, repo health, LLM legibility) plus 21 change-amplification patterns; `sweep.py` mechanically finds literals already defined elsewhere, second implementations of existing helpers, one-implementation interfaces, zero-reader symbols, docs made false, N+1 loops, skipped tests and debt markers, so a weaker model cannot skip the "does the repo already have this?" question. |
 
 ## Conventions
 
