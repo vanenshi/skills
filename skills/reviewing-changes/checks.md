@@ -86,6 +86,12 @@ a security check is invalid.
 assert behavior, not implementation. No test skipped, deleted, loosened, or turned tautological
 (asserting a literal against itself). No literal routes/codes in tests where a const exists (p1).
 A test that only proves the happy path of a security check is missing the negative case.
+**Vacuous test**: for every test that covers a changed function, ask "would this assertion still
+pass with the change reverted, or with the function returning its zero value?" If yes, the test
+proves nothing — e.g. `expect(list(u, 10_000).length).toBeLessThanOrEqual(100)` on an empty store
+passes whether or not the clamp exists. A test the diff made vacuous by removing the behavior it
+guarded is HIGH even though it is green. Evidence: the assert line and the input that makes it
+independent of the code under test.
 
 **9 · Verification honesty.** Gates actually run and the output shown is real and unfiltered. Generated
 artifacts (clients, OpenAPI, snapshots, lockfiles) changed in the same commit as their source.
@@ -165,8 +171,31 @@ executed, rendered, or persisted without validation.
 state, monkey-patching, ambient context that changes behavior by call order. The bug lands in the
 *next* diff, written by someone who trusted the surface.
 
+## Context (always — answered by the neighbour reads in SKILL.md step 4)
+
+**33 · Invariant comments honoured.** Every comment in a touched file that states a constraint
+("must be sorted before X", "call after Init()", "clamp: caused INC-2231", "assumes non-empty")
+is a rule the diff must still satisfy. Read each one against the new code. Violated → HIGH, with
+the comment's line and the new line that breaks it. A comment left in place that is now false is
+additionally check 24. Comments are the cheapest spec the repo has; a diff that contradicts one
+either found a bug in the comment (then the comment changes in the same diff) or introduced one.
+
+**34 · History of removed lines.** For every removed or rewritten line that is not pure formatting,
+run `git log -S'<fragment>' --oneline -- <file>` (or `git blame <base> -L A,B`). If the commit that
+introduced it is a fix, an incident follow-up, a security change or a revert, this diff is a
+candidate regression → BLOCK unless the description names that commit and explains why it is now
+safe. Evidence: the introducing commit hash and subject, and the removed line. "Cleanup" and
+"simplify" commits are where fixes die.
+
+**35 · Repo instructions are claims.** Rules in `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING*`, ADRs
+and `docs/` conventions are treated exactly like description claims (check 1): each rule the diff
+touches is met at a file:line or is a finding at the tier of the underlying check (a violated
+architecture rule is check 5; a violated test rule is check 8).
+
 ## The review itself
 
-**30** Every finding has `file:line` and a concrete failure or a concrete alternative.
-**31** Severity calibrated: BLOCK only for bug / security / irreversible / unmet claim. Blocking on style teaches people to ignore reviews.
+**30** Every finding has `file:line`, a check number, and a concrete failure or a concrete alternative.
+**31** Severity comes from the tier table in SKILL.md, keyed by check. Blocking on style teaches people to ignore reviews; blocking on a doc teaches them to ignore BLOCK.
 **32** Every "merge with declared debt" produces the task/handoff in the same breath.
+**36** Pre-existing defects on untouched lines are reported in their own section, never as findings against the diff — unless the diff made them reachable or made a caller/test/doc wrong.
+**37** Zero verified findings is a complete report. A review padded with unverified LOWs is a worse review than a short one.
