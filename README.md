@@ -1,7 +1,7 @@
 # skills
 
 Skills for coding agents: a plan-first workflow, diff reading, staff-level change review,
-Azure DevOps review, and runtime debugging.
+Azure DevOps review, runtime debugging, and UX design.
 
 Installable with the [skills](https://github.com/vercel-labs/skills) CLI:
 
@@ -37,6 +37,13 @@ Workflow: `/plan-draft <goal>` → review the draft and set `status: approved` �
 | `code-review-azure` | Reviews an Azure DevOps PR: a change brief (what changed, what was decided, what to ask the author) followed by parallel review agents whose findings are independently validated before anything is posted. MCP-first for all PR metadata and thread posting. Builds on `azure-devops`. |
 | `debug-mode` | Hypothesis-driven debugging with runtime log instrumentation and human-in-the-loop reproduction, for bugs that cannot be diagnosed by reading code alone. Strips every trace of instrumentation when done. |
 | `reviewing-changes` | Staff-level review of any diff/PR/MR on any git host, from local git only. 37 checks in six groups (blocking, design, proof, context, repo health, LLM legibility) plus 21 change-amplification patterns. Every hunk gets a ledger row with forced slots (callers, test fails-without-change?, auth guard, invariant comments, history of removed lines) so a weaker model cannot skip the neighbour reads; every candidate finding passes a four-question verify step (changed line? concrete input? guard elsewhere? severity from the check-keyed table) before it is written; `sweep.py` mechanically finds literals already defined elsewhere, second implementations of existing helpers, one-implementation interfaces, zero-reader symbols, docs made false, N+1 loops, skipped tests and debt markers. |
+
+## Design
+
+| Skill | What it does |
+| --- | --- |
+| `ux-master` | Lead product designer for UI and UX work. Detects the target audience from the product (or asks), walks and scores a flow against standard UX rules, blocks dark patterns, redesigns flows by remove → default → defer → merge, and stops at a mockup gate before any real design. Includes a frequency-gated animation pass, a contrast checker script (`contrast.py`) and a pushback procedure for features that should not exist. Distilled from Emil Kowalski's skills, Impeccable, Intent, and others; see its `references/sources.md`. |
+| `ux-writing` | User-facing product text in English and Persian: buttons, labels, errors, empty states, onboarding. |
 
 ## Conventions
 
