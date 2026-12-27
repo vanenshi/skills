@@ -1,0 +1,26 @@
+{
+  "name": "vanenshi-skills",
+  "owner": {
+    "name": "vanenshi"
+  },
+  "metadata": {
+    "description": "Skills for coding agents by vanenshi"
+  },
+  "plugins": [
+    {
+      "name": "ux-master",
+      "description": "Lead product designer for UI and UX work: audience detection, flow review and redesign, mockups before design, animation, contrast, simplicity and feature pushback. Includes ux-writing for interface text in English and Persian.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ux-master",
+        "./skills/ux-writing"
+      ],
+      "homepage": "https://github.com/vanenshi/skills",
+      "repository": "https://github.com/vanenshi/skills",
+      "license": "MIT",
+      "keywords": ["ux", "ui", "design", "animation", "accessibility", "mockups"]
+    }
+  ]
+}

@@ -9,6 +9,12 @@ Installable with the [skills](https://github.com/vercel-labs/skills) CLI:
 npx skills add vanenshi/skills
 ```
 
+The UX skills are also a Claude Code plugin:
+
+```
+/plugin install ux-master --marketplace vanenshi/skills
+```
+
 ## Personalizing
 
 Several skills ship with `<org>`, `<project>`, `<repo>` placeholders and inline
