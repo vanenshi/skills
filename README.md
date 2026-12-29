@@ -1,6 +1,7 @@
 # skills
 
 Skills for coding agents: a plan-first workflow, diff reading, staff-level change review,
+whole-project architecture review,
 Azure DevOps review, runtime debugging, and UX design.
 
 Installable with the [skills](https://github.com/vercel-labs/skills) CLI:
@@ -9,10 +10,11 @@ Installable with the [skills](https://github.com/vercel-labs/skills) CLI:
 npx skills add vanenshi/skills
 ```
 
-The UX skills are also a Claude Code plugin:
+The UX skills and `architecture-review` are also Claude Code plugins:
 
 ```
 /plugin install ux-master --marketplace vanenshi/skills
+/plugin install architecture-review --marketplace vanenshi/skills
 ```
 
 ## Personalizing
@@ -42,6 +44,7 @@ Workflow: `/plan-draft <goal>` → review the draft and set `status: approved` �
 | `azure-devops` | Driving an Azure DevOps remote, MCP-first: the `mcp__ado__*` tools are the primary surface (typed schemas, native markdown fields), the `az` CLI kept as fallback. Covers tool selection, API-level gotchas, work-item linking, and the commit-split/PR create-update workflow. Self-updating — each gotcha exists because a real run hit it. |
 | `code-review-azure` | Reviews an Azure DevOps PR: a change brief (what changed, what was decided, what to ask the author) followed by parallel review agents whose findings are independently validated before anything is posted. MCP-first for all PR metadata and thread posting. Builds on `azure-devops`. |
 | `debug-mode` | Hypothesis-driven debugging with runtime log instrumentation and human-in-the-loop reproduction, for bugs that cannot be diagnosed by reading code alone. Strips every trace of instrumentation when done. |
+| `architecture-review` | Whole-project architecture review, read-only. The main thread maps the modules and runs `hotspots.py` (churn per file and module, plus file pairs from different modules that change in the same commit). Five parallel reviewers then read the project through one lens each: boundaries, rule ownership, depth, data and side effects, drift and testability. The main thread opens every `file:line`, argues the other side, drops what does not hold, and ranks at most ten findings by cost and change frequency. The report goes to `.claude/architecture-reviews/`; every disposition stays pending until the user decides. |
 | `reviewing-changes` | Staff-level review of any diff/PR/MR on any git host, from local git only. 37 checks in six groups (blocking, design, proof, context, repo health, LLM legibility) plus 21 change-amplification patterns. Every hunk gets a ledger row with forced slots (callers, test fails-without-change?, auth guard, invariant comments, history of removed lines) so a weaker model cannot skip the neighbour reads; every candidate finding passes a four-question verify step (changed line? concrete input? guard elsewhere? severity from the check-keyed table) before it is written; `sweep.py` mechanically finds literals already defined elsewhere, second implementations of existing helpers, one-implementation interfaces, zero-reader symbols, docs made false, N+1 loops, skipped tests and debt markers. |
 
 ## Design
@@ -66,3 +69,8 @@ cross-repo work — the origin plan gates on handoff status before execution.
 ## Credit
 
 The plan skill is inspired by [mattpocock/grill-me](https://github.com/mattpocock/grill-me).
+
+`architecture-review` borrows the independent-reviewer and challenge ideas from
+[codenamev/ai-software-architect](https://github.com/codenamev/ai-software-architect) and the
+depth vocabulary and deletion test from Matt Pocock's
+[improve-codebase-architecture](https://www.aihero.dev/skills-improve-codebase-architecture).
