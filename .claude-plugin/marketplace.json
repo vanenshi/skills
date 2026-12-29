@@ -21,6 +21,20 @@
       "repository": "https://github.com/vanenshi/skills",
       "license": "MIT",
       "keywords": ["ux", "ui", "design", "animation", "accessibility", "mockups"]
+    },
+    {
+      "name": "architecture-review",
+      "description": "Whole-project architecture review, read-only: maps the modules, finds git hot spots and cross-module co-change, reviews through five parallel lenses (boundaries, rule ownership, depth, data and side effects, drift and testability), verifies every finding at a file:line and ranks at most ten.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/architecture-review"
+      ],
+      "homepage": "https://github.com/vanenshi/skills",
+      "repository": "https://github.com/vanenshi/skills",
+      "license": "MIT",
+      "keywords": ["architecture", "review", "audit", "refactoring", "modules", "technical-debt"]
     }
   ]
 }
