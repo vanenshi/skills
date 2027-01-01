@@ -232,15 +232,8 @@ file so the reviewer can read it cold.) Create `.claude/plans/` with the Write t
 it does not exist. Do not write any other file. Do not start implementing.
 
 The first audience is the **human reviewer** — write for a skim, not a read. Follow the
-formatting rules in the template's header comment, in particular:
+formatting rules in the template's header comment.
 
-- Tables and short bullets over prose; no paragraph longer than 3 sentences.
-- Each fact lives in one section; cross-reference ("see §3") instead of repeating.
-- Add a mermaid diagram (renders in VSCode Mermaid Preview / GitHub) only when the plan
-  changes architecture or module boundaries; add before/after payload examples (fenced
-  json) only when it changes an API/data contract. Skip both otherwise.
-- Omit empty headings — no "none" placeholders (except §6/§7 which require an explicit
-  "None"/"No ADR needed" + why).
 - A reviewer should grasp goal, approach, and risk in ~5 minutes. If the plan runs long,
   trim task sub-bullets and §5 rows first — never the task list itself or the
   definition of done.

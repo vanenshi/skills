@@ -99,7 +99,7 @@ These hold in every mode. A request that breaks one gets pushback, not silent co
 - Every screen has all its states designed: empty, loading, error, success, and what comes next.
 - Undo for reversible actions. Confirm only irreversible ones, and name the consequence ("Delete project and 47 files").
 - Keep the user's input on every error. Errors say what happened and how to fix it, next to the cause.
-- Response feedback: under 100 ms for direct actions; show an indicator after about 1 s; show progress after 10 s.
+- Response feedback: under 100 ms for direct actions; waiting states per references/flow-design.md (nothing under 300 ms, spinner to 1 s, skeleton to 5 s, then progress).
 
 **Simplicity**
 - At most 4 visible options at one decision point. 5–7 → group or disclose. 8+ → redesign.

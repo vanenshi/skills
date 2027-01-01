@@ -197,9 +197,8 @@ git rev-parse HEAD origin/<branch>      # same SHA = already pushed, rewrite nee
 ```
 
 If it's already on origin, rewriting commits (e.g. to add a work-item trailer) requires
-`git push --force-with-lease` afterward. This is a force-push to a remote branch — **ask the user
-to confirm before doing it**, even if they asked for the content change; they may not know the
-branch is already remote.
+`git push --force-with-lease` afterward. This is a force-push to a remote branch — ask the user
+to confirm first, unless their standing rules approve a force-push to their own branch.
 
 ### Typical flow
 
@@ -207,7 +206,7 @@ branch is already remote.
 2. Group changed files by concern, `git add` + `git commit` each group, verifying the staged count
    every time (§1). Append the team's work-item trailer if an id was given.
 3. `git fetch origin <branch>` and compare SHAs (§2) before any push if commits were rewritten.
-4. `git push` (or `--force-with-lease` with confirmation if rewriting an already-pushed branch).
+4. `git push` (or `--force-with-lease` with confirmation (see §2) if rewriting an already-pushed branch).
 5. List active PRs for the source branch (`mcp__ado__repo_pull_request` / `az repos pr list
    --source-branch <branch> --status active`) — update the existing PR if found (TF401179
    gotcha above), otherwise create (`mcp__ado__repo_pull_request_write` `action: create`; pass
