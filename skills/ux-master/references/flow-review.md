@@ -73,7 +73,7 @@ helpful · undo or back works · works without hover · every control labelled �
 | **Norman: signifiers, mapping, constraints, feedback** | Can you tell what is clickable? Is the control near and shaped like its effect? Are impossible options prevented? |
 | **Peak-end** | Design the worst moment and the last one (success, "now what?"). A flow is judged by its weakest touchpoint. |
 | **Doherty** | Response within about 400 ms, or optimistic UI or a skeleton. |
-| **Response bands** | ≤ 0.1 s feels direct · ≤ 1 s no indicator · 1–10 s indicator · > 10 s progress, background it, notify. |
+| **Response bands** | ≤ 0.1 s feels direct; waiting states: see the Loading row in flow-design.md. |
 | **Goodwill reservoir** | Each re-asked question, hidden fee or rejected format drains it. List the drains. |
 | **5-second test** | Cold on the screen: what is this, what can I do, what first? |
 | **First-click test** | Would the first click be right? Below about 70% correct in a test, the signifier is too weak. |

@@ -145,4 +145,4 @@ what unblocks the origin repo's plan. (The handoff lives in the origin repo's
 under a handoff-only policy.) Then write a PR-ready summary: what changed, why, how it was verified, and
 any follow-ups.
 
-Do not push or open a PR unless explicitly asked.
+Do not push or open a PR unless asked, or unless the user's standing rules allow it.
